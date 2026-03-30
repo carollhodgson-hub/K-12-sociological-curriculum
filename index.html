@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-12 Sociology Curriculum Builder</title>
+<style>
+:root{--navy:#213c63;--teal:#26747a;--gold:#b88937;--paper:#ffffff;--line:#d7e0ea;--soft:#eef5f7;--ink:#24313f}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(180deg,#f6f8fc 0%,#edf4f6 100%);color:var(--ink)}
+.wrap{max-width:1100px;margin:0 auto;padding:24px}
+.hero{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:26px 28px;box-shadow:0 12px 28px rgba(19,37,61,.08)}
+h1{margin:0 0 8px;font-size:2rem;color:var(--navy)}
+.subtitle{margin:0;color:var(--teal);font-style:italic}
+.intro{margin-top:16px;line-height:1.55}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.card{background:var(--soft);border:1px solid var(--line);padding:14px 16px;border-radius:16px}
+.card strong{display:block;color:var(--navy);margin-bottom:4px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px}
+button{border:none;border-radius:999px;padding:11px 16px;font-weight:700;cursor:pointer}
+.primary{background:var(--navy);color:#fff}.secondary{background:var(--teal);color:#fff}.ghost{background:#fff;border:1px solid var(--line);color:var(--navy)}
+.section-title{margin:28px 0 12px;color:var(--navy);font-size:1.3rem}
+.focus-table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden}
+.focus-table th,.focus-table td{padding:14px 12px;vertical-align:top;border-bottom:1px solid var(--line);line-height:1.45}
+.focus-table tr:last-child td{border-bottom:none}
+.focus-table th{background:#dceaf0;color:var(--navy);text-align:left}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.band{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 6px 18px rgba(28,40,58,.05)}
+.band h3{margin:0 0 10px;color:var(--teal)}
+label{display:block;font-weight:700;color:var(--navy);margin:12px 0 6px}
+textarea{width:100%;border:1px solid #c8d5e2;border-radius:14px;padding:12px 13px;font:inherit;background:#fbfdff;min-height:92px;resize:vertical}
+.small{min-height:68px}
+.footer-box{margin-top:22px;background:#fff8eb;border:1px solid #ecd6a5;padding:18px;border-radius:18px}
+.footer-box h3{margin:0 0 8px;color:#8d651f}
+.tips{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.tip{background:#fff;border:1px solid var(--line);padding:14px;border-radius:16px}
+.tip strong{display:block;margin-bottom:6px;color:var(--navy)}
+.print-note{margin-top:8px;font-size:.95rem;color:#586777}
+@media (max-width:900px){.grid,.meta,.tips{grid-template-columns:1fr}}
+@media print{body{background:#fff}.toolbar{display:none}.hero,.band,.tip,.footer-box{box-shadow:none}.wrap{max-width:none;padding:.35in}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section class="hero">
+<h1>Build a K-12 Sociology Curriculum</h1>
+<p class="subtitle">Interactive in-class builder for teaching sociology and the sociological imagination</p>
+<p class="intro"><strong>Purpose:</strong> In small groups, design a developmentally appropriate K-12 curriculum that introduces sociology over time and helps students build toward the sociological imagination by 12th grade.</p>
+<div class="meta">
+<div class="card"><strong>Group Size</strong>3-4 students</div>
+<div class="card"><strong>Time</strong>25-35 minutes</div>
+<div class="card"><strong>Deliverable</strong>One grade-band plan and a short explanation of the full progression</div>
+</div>
+<div class="toolbar">
+<button class="primary" onclick="saveWork()">Save to Browser</button>
+<button class="secondary" onclick="window.print()">Print / Save as PDF</button>
+<button class="ghost" onclick="clearWork()">Clear Responses</button>
+<button class="ghost" onclick="fillExample()">Load Sample Ideas</button>
+</div>
+<div class="print-note">This file saves locally in the browser on the device being used. It does not collect student names or send responses anywhere.</div>
+</section>
+
+<h2 class="section-title">Suggested Grade-Band Focus</h2>
+<table class="focus-table">
+<thead><tr><th>Grade Band</th><th>Sample Concepts</th><th>Common Activities</th><th>Builds Toward...</th></tr></thead>
+<tbody>
+<tr><td><strong>K-2</strong></td><td>Rules, family, fairness, sharing, helpers, differences</td><td>Read-alouds, drawing, sorting, class charts</td><td>Recognizing that groups have patterns and expectations</td></tr>
+<tr><td><strong>3-5</strong></td><td>Culture, norms, roles, community, cooperation</td><td>Role-play, compare/contrast, classroom surveys, scenario cards</td><td>Understanding that people learn behaviors through society</td></tr>
+<tr><td><strong>6-8</strong></td><td>Socialization, identity, media, stereotypes, institutions</td><td>Media analysis, interviews, mini-debates, case studies</td><td>Seeing how institutions and messages shape daily life</td></tr>
+<tr><td><strong>9-12</strong></td><td>Inequality, deviance, power, social change, theory</td><td>Policy debates, research tasks, simulations, issue analysis</td><td>Connecting personal experiences to larger social forces</td></tr>
+</tbody>
+</table>
+
+<h2 class="section-title">Curriculum Builder</h2>
+<div class="grid">
+<section class="band">
+<h3>K-2</h3>
+<label for="k2_concepts">Key Concepts</label><textarea id="k2_concepts" placeholder="What sociological ideas belong in K-2?"></textarea>
+<label for="k2_learn">What should students learn at this stage?</label><textarea id="k2_learn" class="small"></textarea>
+<label for="k2_activities">Common Activities</label><textarea id="k2_activities"></textarea>
+<label for="k2_connection">Real-Life Connection</label><textarea id="k2_connection" class="small"></textarea>
+</section>
+
+<section class="band">
+<h3>3-5</h3>
+<label for="35_concepts">Key Concepts</label><textarea id="35_concepts"></textarea>
+<label for="35_learn">What should students learn at this stage?</label><textarea id="35_learn" class="small"></textarea>
+<label for="35_activities">Common Activities</label><textarea id="35_activities"></textarea>
+<label for="35_connection">Real-Life Connection</label><textarea id="35_connection" class="small"></textarea>
+</section>
+
+<section class="band">
+<h3>6-8</h3>
+<label for="68_concepts">Key Concepts</label><textarea id="68_concepts"></textarea>
+<label for="68_learn">What should students learn at this stage?</label><textarea id="68_learn" class="small"></textarea>
+<label for="68_activities">Common Activities</label><textarea id="68_activities"></textarea>
+<label for="68_connection">Real-Life Connection</label><textarea id="68_connection" class="small"></textarea>
+</section>
+
+<section class="band">
+<h3>9-12</h3>
+<label for="912_concepts">Key Concepts</label><textarea id="912_concepts"></textarea>
+<label for="912_learn">What should students learn at this stage?</label><textarea id="912_learn" class="small"></textarea>
+<label for="912_activities">Common Activities</label><textarea id="912_activities"></textarea>
+<label for="912_connection">Real-Life Connection</label><textarea id="912_connection" class="small"></textarea>
+</section>
+</div>
+
+<section class="footer-box">
+<h3>Whole-Group Wrap-Up</h3>
+<label for="wrapup">How does your curriculum prepare students to use the sociological imagination by high school?</label>
+<textarea id="wrapup" style="min-height:120px"></textarea>
+</section>
+
+<h2 class="section-title">Design Reminders</h2>
+<div class="tips">
+<div class="tip"><strong>Be age-appropriate</strong>Move from simple social ideas to more abstract concepts.</div>
+<div class="tip"><strong>Use real life</strong>Connect every grade band to school, family, peers, media, or community.</div>
+<div class="tip"><strong>Keep building</strong>Each band should prepare students for the next one.</div>
+<div class="tip"><strong>End sociologically</strong>By 9-12, students should connect personal experience to larger social structures.</div>
+</div>
+</div>
+
+<script>
+const ids=["k2_concepts","k2_learn","k2_activities","k2_connection","35_concepts","35_learn","35_activities","35_connection","68_concepts","68_learn","68_activities","68_connection","912_concepts","912_learn","912_activities","912_connection","wrapup"];
+const storageKey="k12-sociology-curriculum-builder";
+function saveWork(){
+  const data={};
+  ids.forEach(id=>data[id]=document.getElementById(id).value);
+  localStorage.setItem(storageKey, JSON.stringify(data));
+}
+function loadWork(){
+  const raw=localStorage.getItem(storageKey);
+  if(!raw) return;
+  try{
+    const data=JSON.parse(raw);
+    ids.forEach(id=>{if(data[id]!==undefined) document.getElementById(id).value=data[id];});
+  }catch(e){}
+}
+function clearWork(){
+  if(!confirm("Clear all responses from this page?")) return;
+  ids.forEach(id=>document.getElementById(id).value="");
+  localStorage.removeItem(storageKey);
+}
+function fillExample(){
+  const sample={
+    k2_concepts:"Rules, family, fairness, cooperation, classroom roles",
+    k2_learn:"Students learn that groups have expectations and that people depend on one another.",
+    k2_activities:"Draw family and community helpers; sort fair/unfair scenarios; create a class rules poster.",
+    k2_connection:"Students connect rules to home and school life.",
+    "35_concepts":"Culture, norms, roles, traditions, belonging",
+    "35_learn":"Students learn that people behave differently across groups and settings.",
+    "35_activities":"Role-play norms, compare classroom cultures, conduct a simple class survey.",
+    "35_connection":"Students connect ideas to traditions, school expectations, and teamwork.",
+    "68_concepts":"Socialization, identity, media, stereotypes, institutions",
+    "68_learn":"Students learn how media, peers, and institutions shape behavior and beliefs.",
+    "68_activities":"Analyze advertisements, interview family members, complete case-study discussions.",
+    "68_connection":"Students connect sociology to friend groups, social media, and school systems.",
+    "912_concepts":"Inequality, deviance, power, theory, social change",
+    "912_learn":"Students learn to connect private troubles to public issues and use sociological explanations.",
+    "912_activities":"Debates, issue analysis, mini research tasks, policy simulations.",
+    "912_connection":"Students apply sociology to education, work, crime, politics, and social movements.",
+    wrapup:"The curriculum starts with simple ideas about rules and groups, then gradually adds culture, identity, institutions, inequality, and social change. By high school, students are prepared to connect their own experiences to larger social structures and historical forces."
+  };
+  ids.forEach(id=>document.getElementById(id).value=sample[id]||"");
+  saveWork();
+}
+ids.forEach(id=>document.getElementById(id).addEventListener("input", saveWork));
+loadWork();
+</script>
+</body>
+</html>
